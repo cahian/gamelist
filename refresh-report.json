@@ -1,159 +1,57 @@
 {
-  "generatedAt": "2026-12-04T09:31:53+00:00",
+  "generatedAt": "2026-12-05T09:42:08+00:00",
   "games": 407,
   "refreshed": 407,
   "coverage": {
     "hltb": 389,
     "metacritic": 404,
-    "steam": 330,
-    "proton": 322,
-    "deck": 330,
+    "steam": 331,
+    "proton": 323,
+    "deck": 331,
     "emulation": 22,
     "steamPrice": 314
   },
   "errors": [
     {
-      "name": "Metal Gear Solid 3: Snake Eater",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Deathloop",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
-      "name": "Metal Gear Solid 4: Guns of the Patriots",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Hades II",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
-      "name": "Metal Gear Solid Delta: Snake Eater",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Super Mario Galaxy 2",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
-      "name": "Metal Gear Solid V: Ground Zeroes",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Xenoblade Chronicles Definitive Edition",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
-      "name": "Metal Gear Solid V: The Phantom Pain",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Metal Gear Solid: Master Collection Vol. 2",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Metal Gear Solid: Peace Walker",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Metaphor: ReFantazio",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Metro 2033 Redux",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Dragon Ball FighterZ",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
       "name": "Metro 2039",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     },
     {
-      "name": "Metro Exodus",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Metro: Last Light Redux",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Neverway",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Ni No Kuni II: Revenant Kingdom",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Nier Automata",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Nier Replicant ver.1.22474487139...",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "My Friend Pedro",
-      "provider": "steam",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "My Friend Pedro",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Neon White",
-      "provider": "steam",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Neon White",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Nioh",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Nioh 2",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "Nioh 3",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
-      "status": "stale"
-    },
-    {
-      "name": "No, I'm Not a Human",
-      "provider": "steamPrice",
-      "error": "HTTP Error 429: Too Many Requests",
+      "name": "Ultrakill",
+      "provider": "metacritic",
+      "error": "'data'",
       "status": "stale"
     }
   ]
