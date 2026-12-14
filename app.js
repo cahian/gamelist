@@ -1,157 +1,109 @@
 (function (root) {
   'use strict';
-  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl = value => { try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; } };
-  const compare = (a, b, ascending = false) => {
+  if (!root.document || !root.NintendoMode) return;
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const url = value => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
+  const labels = {B:'Backlog',W:'Wishlist',P:'Jogando',Z:'Pausado',Q:'Desisti'};
+  const times = {main:'Campanha',extras:'Campanha + extras',complete:'100%'};
+  const state = {list:'*',key:'critic',asc:false,q:'',device:'',format:'',time:'main'};
+  const allNintendo = GAMES.filter(game => NintendoMode.visible(game));
+  const num = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+  const hours = value => value == null || !Number.isFinite(Number(value)) ? '–' : `${num.format(Number(value))} h`;
+  const score = (value, max) => {
+    if (value == null || !Number.isFinite(Number(value))) return '<span class="score">–</span>';
+    const n = Number(value), cls = n / max >= .75 ? 'good' : n / max >= .5 ? 'mid' : '';
+    return `<span class="score ${cls}">${esc(n)}</span>`;
+  };
+  const link = (href, label) => url(href) ? `<a href="${esc(url(href))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '';
+  const compare = (a,b,ascending=false) => {
     if (a == null || a === '') return b == null || b === '' ? 0 : 1;
     if (b == null || b === '') return -1;
-    const result = typeof a === 'string' ? a.localeCompare(b, 'pt-BR', {numeric:true}) : a - b;
+    const result = typeof a === 'string' ? a.localeCompare(b,'pt-BR',{numeric:true}) : Number(a)-Number(b);
     return ascending ? result : -result;
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = {escapeHtml, safeUrl, compare};
-  if (!root.document) return;
-  const $ = id => document.getElementById(id);
-  const S = {list:'*', k:'critic', asc:false, device:'', method:'', status:'', q:'', time:'main', price:''};
-  const STATUS = {ready:'Disponível', check:'Conferir ajustes', fallback:'Requer Windows', waiting:'Aguardando'};
-  const DECK = {0:'Sem avaliação', 1:'Não suportado', 2:'Jogável', 3:'Verificado'};
-  const TIERS = {platinum:'Platinum', gold:'Gold', silver:'Silver', bronze:'Bronze', borked:'Borked', pending:'Pendente'};
-  const TIME = {main:'Campanha', extras:'Campanha + extras', complete:'100%'};
-  const date = value => value ? new Date(value).toLocaleDateString('pt-BR') : 'sem consulta válida';
-  const hours = value => value == null ? '–' : new Intl.NumberFormat('pt-BR', {maximumFractionDigits:1}).format(value) + ' h';
-  const link = (url, label) => safeUrl(url) ? `<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>` : escapeHtml(label);
-  const badge = (value, max) => `<span class="score ${value == null ? 'muted' : value/max >= .75 ? 'green' : value/max >= .5 ? 'yellow' : 'red'}">${escapeHtml(value ?? '–')}</span>`;
-  const sourceLine = (game, field, label, url) => {
-    const source = game.sources?.[field];
-    const state = source?.status === 'stale' ? ' · última consulta falhou; dado anterior' : source?.status === 'error' ? ' · consulta indisponível' : '';
-    return `<li>${link(url, label)} <span class="muted">${date(source?.updatedAt)}${state}</span></li>`;
-  };
-  const noteLabel = token => ({
-    '#SteamDeckVerified_TestResult_InterfaceTextIsNotLegible':'Parte do texto pode ser pequena no Deck.',
-    '#SteamDeckVerified_TestResult_TextInputRequiresKeyboard':'Pode exigir o teclado virtual.',
-    '#SteamDeckVerified_TestResult_LauncherInteractionIssues':'O launcher pode exigir a tela de toque.',
-    '#SteamDeckVerified_TestResult_DefaultControllerConfigNotFullyFunctional':'Algumas ações podem exigir ajuste dos controles.',
-    '#SteamDeckVerified_TestResult_GameOrLauncherDoesNotSupportSteamDeckNativeResolution':'A resolução nativa pode exigir ajuste.',
-    '#SteamDeckVerified_TestResult_UnsupportedAntiCheat':'O anticheat é incompatível com SteamOS.'
-  }[token] || null);
+  const routeFor = game => NintendoMode.route(game);
+  const routeValue = game => routeFor(game)?.console || '';
+  const listValue = game => labels[game.list] || 'Catálogo';
 
-  function details(game) {
-    const play = game.play || {}, hltb = game.hltb, mc = game.metacritic;
-    const notes = (game.deck?.notes || []).map(noteLabel).filter(Boolean);
-    const tier = game.proton?.trendingTier || game.proton?.tier;
-    const source = [];
-    if (hltb) source.push(sourceLine(game, 'hltb', 'HowLongToBeat', hltb.url));
-    if (mc) source.push(sourceLine(game, 'metacritic', 'Metacritic', mc.url));
-    if (game.steam) source.push(sourceLine(game, 'steam', 'Steam', game.steam.url));
-    if (game.sources?.steamPrice) source.push(sourceLine(game, 'steamPrice', 'Steam — preço no Brasil', game.price?.url || game.steam?.url));
-    if (game.proton && game.steam) source.push(sourceLine(game, 'proton', 'ProtonDB — Linux', `https://www.protondb.com/app/${game.steam.compatAppid || game.steam.appid}`));
-    if (game.deck && game.steam) source.push(sourceLine(game, 'deck', 'Valve — avaliação do Steam Deck', game.steam.url));
-    if (game.steam) source.push(`<li>${link(`https://www.protondb.com/app/${game.steam.compatAppid || game.steam.appid}?device=steamDeck`, 'ProtonDB — relatos do Steam Deck')}</li>`);
-    if (game.emulation) source.push(sourceLine(game, 'emulation', game.emulation.emulator, game.emulation.url));
-    const warnings = Object.values(game.sources || {}).some(s => s.status !== 'ok');
-    return `<div class="details">
-      <p><b>Como jogar:</b> ${escapeHtml(play.how || 'Aguardando consulta automática.')}</p>
-      ${game.steam ? `<p><b>Edição PC:</b> ${link(game.steam.url, game.steam.name)}.</p>` : ''}
-      <p><b>Preço na Steam Brasil:</b> ${root.GamePrices.render(game)}</p>
-      ${game.steam?.isDlc ? '<p class="muted">Expansão: requer o jogo base. ProtonDB e Valve referem-se à compatibilidade do jogo base.</p>' : ''}
-      ${hltb ? `<p><b>Tempo médio:</b> campanha ${hours(hltb.main)} · extras ${hours(hltb.extras)} · 100% ${hours(hltb.complete)}. ${escapeHtml(hltb.name)}; ${escapeHtml(hltb.samples?.[S.time] || 0)} relatos para ${TIME[S.time].toLowerCase()}.</p>` : '<p class="muted">Tempo: sem correspondência segura ou sem relatos de duração.</p>'}
-      ${mc ? `<p><b>Metacritic:</b> crítica e usuários da plataforma ${escapeHtml(mc.platform || 'principal')}${mc.pcCritic != null ? ` · crítica PC: ${mc.pcCritic}/100` : ''}.</p>` : '<p class="muted">Metacritic: nota do snapshot de 30/09/2026, ainda sem atualização confirmada.</p>'}
-      ${tier ? `<p><b>Linux:</b> ${escapeHtml(TIERS[tier] || tier)} · ${escapeHtml(game.proton.total ?? '–')} relatos no ProtonDB. Essa classificação não mede fps no Deck.</p>` : ''}
-      ${notes.length ? `<p><b>Observações da Valve:</b> ${notes.map(escapeHtml).join(' ')}</p>` : ''}
-      ${game.emulation ? `<p><b>Emulação:</b> ${escapeHtml(game.emulation.emulator)} · ${escapeHtml(game.emulation.console)} · ${escapeHtml(game.emulation.status)}${game.emulation.reportOS ? ' · relato em ' + escapeHtml(game.emulation.reportOS) : ''}. ${game.emulation.verified ? 'Compatibilidade por jogo, sem garantia de fps no seu hardware.' : 'Rota candidata; falta validação atual no Linux/Deck.'}</p>` : ''}
-      ${game.dg && game.dg !== 'N' ? `<p class="muted"><b>Referência anterior do Deck LCD (30/09/2026):</b> ${escapeHtml(game.dg)} · ${escapeHtml(game.dfps || 'sem medição')}${game.dsrc || game.src ? ' · ' + link(game.dsrc || game.src, 'fonte anterior') : ''}. Não é um benchmark atualizado pela API.</p>` : ''}
-      ${source.length ? `<ul class="sources">${source.join('')}</ul>` : ''}
-      ${warnings ? '<p class="warning">Algumas fontes falharam nesta atualização. Dados anteriores e datas foram preservados.</p>' : ''}
-    </div>`;
+  function detail(game, route, physical) {
+    const platforms = NintendoMode.platforms(game);
+    const metadata = NintendoMode.linkedMetadata(game);
+    const sourcePlatform = game.sources?.metacritic?.data?.platform || game.metacritic?.platform;
+    const links = [];
+    if (game.hltb?.url) links.push(link(game.hltb.url,'HowLongToBeat'));
+    if (game.metacritic?.url) links.push(link(game.metacritic.url,'Metacritic'));
+    if (metadata?.url) links.push(link(metadata.url,'Ficha no Top Backloggd'));
+    const caution = route?.retrocompatible
+      ? '<p class="status-line">A edição identificada é de Nintendo Switch e foi direcionada ao Switch 2 por retrocompatibilidade. A Nintendo pode indicar exceções por jogo; confira a lista oficial antes de comprar.</p>' : '';
+    return `<details class="detail"><summary>Detalhes</summary>
+      <p>Plataformas Nintendo identificadas: ${esc(platforms.join(', ') || 'nenhuma')}.</p>
+      <p>Formato físico: ${esc(physical.label)}.</p>
+      ${sourcePlatform ? `<p>Plataforma da nota Metacritic: ${esc(sourcePlatform)}.</p>` : ''}
+      ${caution}${links.length ? `<p>${links.join(' · ')}</p>` : ''}
+    </details>`;
   }
-  function value(game, key) {
-    if (key === 'price') return root.GamePrices.state(game).value;
-    if (key === 'time') return game.hltb?.[S.time];
-    if (key === 'device') return game.play?.device;
-    if (key === 'deck') return game.deck?.category;
-    if (key === 'proton') return ({platinum:5, gold:4, silver:3, bronze:2, borked:1, pending:0})[game.proton?.trendingTier || game.proton?.tier];
-    return game[key];
-  }
-  function methodGroup(game) {
-    const method = game.play?.method || '';
-    if (game.play?.status === 'waiting') return 'waiting';
-    if (game.play?.device === 'Nintendo') return 'console';
-    if (method.startsWith('Emulação')) return 'emulation';
-    if (method === 'Nativo Linux') return 'native';
-    if (method === 'Windows') return 'windows';
-    if (method === 'SteamVR') return 'vr';
-    return 'proton';
-  }
+
   function render() {
-    const expanded = new Set([...$('tb').querySelectorAll('tr[data-game]')].filter(tr => tr.querySelector('.expand')?.getAttribute('aria-expanded') === 'true').map(tr => tr.dataset.game));
-    const focusedRow = document.activeElement?.closest('#tb tr[data-game]');
-    const focused = focusedRow?.dataset.game;
-    const focusedIndex = focusedRow ? [...focusedRow.querySelectorAll('a,button')].indexOf(document.activeElement) : -1;
-    const rows = GAMES.filter(game => (S.list === '*' || (S.list === 'R' ? (root.currentRotation || []).includes(root.RotationEngine.gameId(game)) : game.list === S.list))
-      && (!S.price || (S.price === 'sale' ? root.GamePrices.state(game).discount > 0 && !root.GamePrices.state(game).stale : S.price === 'free' ? root.GamePrices.state(game).free : root.GamePrices.state(game).value > 0))
-      && (!S.device || game.play?.device === S.device) && (!S.method || methodGroup(game) === S.method)
-      && (!S.status || game.play?.status === S.status) && (!S.q || game.name.toLocaleLowerCase('pt-BR').includes(S.q)));
-    rows.sort((a,b) => compare(value(a,S.k),value(b,S.k),S.asc) || a.name.localeCompare(b.name, 'pt-BR'));
-    $('tb').innerHTML = rows.map((game, index) => {
-      const tier = game.proton?.trendingTier || game.proton?.tier;
-      const play = game.play || {device:'PC', method:'Consulta pendente', status:'check'};
-      const missingMC = !game.metacritic;
-      return `<tr data-game="${escapeHtml(root.RotationEngine.gameId(game))}"><td class="name" data-label="Jogo"><div class="title-row">${link(game.metacritic?.url || (game.mslug ? `https://www.metacritic.com/game/${game.mslug}/` : ''), game.name)}<button class="expand" aria-expanded="false" aria-controls="details-${index}" aria-label="Detalhes de ${escapeHtml(game.name)}">+</button></div><span class="why">${escapeHtml(play.reason || '')}</span>${(root.currentRotation || []).includes(root.RotationEngine.gameId(game)) ? `<span class="rotation-tag">Na sua rotação · ${(root.currentRotation || []).indexOf(root.RotationEngine.gameId(game)) + 1}º jogo</span>` : ''}<div id="details-${index}" hidden>${details(game)}</div></td>
-        <td data-label="Metacritic" title="${escapeHtml(missingMC ? 'Snapshot de 30/09/2026; atualização ainda não confirmada' : 'Plataforma: ' + (game.metacritic.platform || 'principal'))}">${badge(game.critic,100)}${missingMC ? '<span class="old" aria-label="Nota anterior">*</span>' : ''}</td>
-        <td data-label="Usuários">${badge(game.user,10)}</td><td class="time" data-label="${TIME[S.time]}">${game.hltb ? link(game.hltb.url, hours(game.hltb[S.time])) : '–'}</td>
-        <td data-label="Steam · R$">${root.GamePrices.render(game)}</td>
-        <td data-label="ProtonDB · Linux"><span class="pill ${escapeHtml(tier || 'unknown')}">${escapeHtml(TIERS[tier] || (game.steam?.linux ? 'Nativo' : game.emulation ? 'Emulação' : 'Sem relatos'))}</span></td>
-        <td data-label="Steam Deck · Valve"><span class="pill deck-${game.deck?.category ?? 'unknown'}">${escapeHtml(DECK[game.deck?.category] || (game.emulation ? 'Emulação' : 'Sem avaliação'))}</span></td>
-        <td class="route" data-label="Onde / como jogar"><b>${escapeHtml(play.device)}</b><span>${escapeHtml(play.method)}</span><span class="status ${escapeHtml(play.status)}">${escapeHtml(STATUS[play.status] || 'Conferir')}</span></td></tr>`;
+    const selected = allNintendo.filter(game =>
+      (state.list === '*' || (state.list === 'R' ? (root.currentRotation || []).includes(RotationEngine.gameId(game)) : game.list === state.list)) &&
+      (!state.q || game.name.toLocaleLowerCase('pt-BR').includes(state.q)) &&
+      (!state.device || routeValue(game) === state.device) &&
+      (!state.format || NintendoMode.physical(game).status === state.format)
+    );
+    selected.sort((a,b) => {
+      const get = game => state.key === 'name' ? game.name : state.key === 'list' ? listValue(game) : state.key === 'device' ? routeValue(game) : state.key === 'time' ? game.hltb?.[state.time] : game[state.key];
+      return compare(get(a),get(b),state.asc) || a.name.localeCompare(b.name,'pt-BR');
+    });
+    $('tb').innerHTML = selected.map(game => {
+      const route = routeFor(game), physical = NintendoMode.physical(game,route), links = NintendoMode.purchaseLinks(game,route);
+      const mcLink = game.metacritic?.url || (game.mslug ? `https://www.metacritic.com/game/${game.mslug}/` : '');
+      const title = url(mcLink) ? `<a class="game-title" href="${esc(url(mcLink))}" target="_blank" rel="noopener noreferrer">${esc(game.name)}</a>` : `<strong class="game-title">${esc(game.name)}</strong>`;
+      const duration = game.hltb ? hours(game.hltb[state.time]) : '–';
+      const pills = links.map(item => link(item.url,item.label)).filter(Boolean).join('');
+      const physicalClass = physical.status === 'complete' ? 'current' : ['download','uncertain'].includes(physical.status) ? 'warn' : '';
+      const retro = route?.retrocompatible ? '<span class="pill warn">Switch 1 por retrocompatibilidade</span>' : '';
+      return `<tr data-game="${esc(RotationEngine.gameId(game))}">
+        <td class="game">${title}${detail(game,route,physical)}</td>
+        <td>${esc(listValue(game))}</td><td>${score(game.critic,100)}</td><td>${score(game.user,10)}</td>
+        <td>${game.hltb?.url ? link(game.hltb.url,duration) : duration}</td>
+        <td class="where">${route ? `<strong>${esc(route.console)}</strong><span>${esc(route.editionPlatform)}${route.retrocompatible ? ' · retrocompatível' : ''}</span>${retro}` : '<span>Sem console identificado</span>'}</td>
+        <td class="physical"><span class="pill ${physicalClass}">${esc(physical.label)}</span>${physical.platforms?.length ? `<span>${esc(physical.platforms.join(', '))}</span>` : ''}</td>
+        <td class="buy"><div class="links">${pills || '<span class="status-line">Links não disponíveis</span>'}</div></td>
+      </tr>`;
     }).join('');
-    if (!rows.length) $('tb').innerHTML = '<tr><td colspan="8" class="empty">Nenhum jogo com esses filtros.</td></tr>';
-    const measured = rows.filter(game => game.hltb?.[S.time] != null);
-    $('cnt').textContent = `${rows.length} ${rows.length === 1 ? 'jogo' : 'jogos'}`;
-    $('total').textContent = `${TIME[S.time]}: ${hours(measured.reduce((sum,game) => sum + game.hltb[S.time],0))} em ${measured.length} jogos com duração disponível`;
-    $('time-label').textContent = TIME[S.time];
-    $('sort-key').value = S.k;
-    const alphabetical = ['name','device'].includes(S.k);
-    $('sort-direction').textContent = alphabetical ? (S.asc ? 'A → Z' : 'Z → A') : (S.asc ? 'Menor primeiro ↑' : 'Maior primeiro ↓');
-    $('sort-direction').setAttribute('aria-label', 'Inverter ordem: ' + $('sort-direction').textContent);
+    if (!selected.length) $('tb').innerHTML = '<tr><td colspan="8" class="empty">Nenhum jogo com esses filtros.</td></tr>';
+    const measured = selected.filter(game => Number.isFinite(Number(game.hltb?.[state.time])));
+    $('cnt').textContent = `${selected.length} ${selected.length === 1 ? 'jogo' : 'jogos'}`;
+    $('total').textContent = `${times[state.time]}: ${hours(measured.reduce((sum,game) => sum + Number(game.hltb[state.time]),0))} em ${measured.length} jogos com duração disponível.`;
+    $('sort-key').value = state.key;
+    $('sort-direction').textContent = ['name','list','device'].includes(state.key) ? (state.asc ? 'A → Z' : 'Z → A') : (state.asc ? 'Menor primeiro ↑' : 'Maior primeiro ↓');
     document.querySelectorAll('th[data-k]').forEach(th => {
-      th.classList.toggle('on', th.dataset.k === S.k);
-      th.setAttribute('aria-sort', th.dataset.k === S.k ? (S.asc ? 'ascending' : 'descending') : 'none');
+      th.classList.toggle('on', th.dataset.k === state.key);
+      th.setAttribute('aria-sort',th.dataset.k === state.key ? (state.asc ? 'ascending' : 'descending') : 'none');
     });
-    document.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('on', tab.dataset.list === S.list));
-    $('tb').querySelectorAll('tr[data-game]').forEach(tr => {
-      const button = tr.querySelector('.expand');
-      if (expanded.has(tr.dataset.game)) {
-        button.setAttribute('aria-expanded', 'true'); button.textContent = '−';
-        $(button.getAttribute('aria-controls')).hidden = false;
-      }
-      if (focusedIndex >= 0 && focused === tr.dataset.game) tr.querySelectorAll('a,button')[focusedIndex]?.focus({preventScroll:true});
-    });
-    $('tb').querySelectorAll('tr').forEach(tr => tr.addEventListener('click', event => {
-      if (event.target.closest('a') || event.target.closest('.details')) return;
-      const button = tr.querySelector('.expand'); if (!button) return;
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(open)); button.textContent = open ? '−' : '+';
-      $(button.getAttribute('aria-controls')).hidden = !open;
-    }));
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('on',tab.dataset.list === state.list));
   }
-  $('gen').textContent = new Date(GENERATED).toLocaleString('pt-BR');
-  const problems = GAMES.filter(game => Object.values(game.sources || {}).some(s => s.status !== 'ok')).length;
-  $('freshness').textContent = problems ? ` · ${problems} jogos com alguma fonte indisponível (ver detalhes)` : '';
-  for (const device of [...new Set(GAMES.map(game => game.play?.device).filter(Boolean))].sort()) {
-    const option = document.createElement('option'); option.value = option.textContent = device; $('device').appendChild(option);
-  }
-  document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => { S.list=tab.dataset.list; render(); });
-  document.querySelectorAll('th[data-k] button').forEach(button => button.onclick = () => {
-    const key = button.closest('th').dataset.k;
-    if (S.k === key) S.asc = !S.asc; else { S.k=key; S.asc=['name','time','device','price'].includes(key); }
+
+  const devices = [...new Set(allNintendo.map(routeValue).filter(Boolean))].sort((a,b) => NintendoMode.order.indexOf(a)-NintendoMode.order.indexOf(b));
+  for (const device of devices) { const option=document.createElement('option'); option.value=option.textContent=device; $('device').append(option); }
+  const wishlist = GAMES.filter(game => game.list === 'W').length;
+  const hidden = GAMES.length - allNintendo.length;
+  $('coverage').textContent = `${allNintendo.length} de ${GAMES.length} jogos têm uma plataforma Nintendo identificada; ${hidden} ficam ocultos. A lista pessoal inclui ${wishlist} jogos na Wishlist.`;
+  $('gen').textContent = typeof GENERATED === 'string' ? new Date(GENERATED).toLocaleString('pt-BR') : 'data registrada';
+  $('freshness').textContent = ` · ${allNintendo.length} visíveis em consoles Nintendo`;
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click',() => { state.list=tab.dataset.list; render(); }));
+  document.querySelectorAll('th[data-k] button').forEach(button => button.addEventListener('click',() => {
+    const key=button.closest('th').dataset.k;
+    if (state.key === key) state.asc=!state.asc;
+    else { state.key=key; state.asc=['name','list','time','device'].includes(key); }
     render();
-  });
-  for (const key of ['device','method','status']) $(key).onchange = event => { S[key]=event.target.value; render(); };
-  $('price-filter').onchange = event => { S.price=event.target.value; render(); };
-  document.addEventListener('rotationchange', render);
-  document.addEventListener('priceschange', render);
-  $('sort-key').onchange = event => { S.k=event.target.value; S.asc=['name','time','device','price'].includes(S.k); render(); };
-  $('sort-direction').onclick = () => { S.asc=!S.asc; render(); };
-  $('time-mode').onchange = event => { S.time=event.target.value; render(); };
-  $('q').oninput = event => { S.q=event.target.value.toLocaleLowerCase('pt-BR'); render(); };
+  }));
+  for (const id of ['device','format']) $(id).addEventListener('change',event => { state[id]=event.target.value; render(); });
+  $('time-mode').addEventListener('change',event => { state.time=event.target.value; render(); });
+  $('sort-key').addEventListener('change',event => { state.key=event.target.value; state.asc=['name','time','device'].includes(state.key); render(); });
+  $('sort-direction').addEventListener('click',() => { state.asc=!state.asc; render(); });
+  $('q').addEventListener('input',event => { state.q=event.target.value.toLocaleLowerCase('pt-BR').trim(); render(); });
+  document.addEventListener('rotationchange',render);
   render();
-})(typeof window === 'undefined' ? globalThis : window);
+})(window);

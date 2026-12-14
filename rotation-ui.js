@@ -6,11 +6,11 @@
   const labels = {B:'Backlog', P:'Jogando', Z:'Pausado', W:'Wishlist', Q:'Desisti'};
   const titles = ['Aventura principal', 'Campanha para alternar', 'Partidas para voltar'];
   const descriptions = ['Seu foco da vez: uma aventura ou campanha para avançar com calma.', 'Uma campanha que você queira alternar com o jogo principal.', 'Um jogo para voltar quando der vontade.'];
-  const catalog = [...GAMES].sort((a,b) => a.name.localeCompare(b.name, 'pt-BR'));
+  const catalog = GAMES.filter(game => root.NintendoMode.visible(game)).sort((a,b) => a.name.localeCompare(b.name, 'pt-BR'));
   const byId = new Map(catalog.map(game => [engine.gameId(game), game]));
   let storage;
   try { storage = root.localStorage; } catch { storage = null; }
-  let slots = engine.readSlots(storage, GAMES);
+  let slots = engine.readSlots(storage, catalog);
   const initialSaved = slots.some(Boolean);
   const saveMessage = document.getElementById('rotation-save');
   const cards = document.getElementById('rotation-cards');
@@ -44,15 +44,19 @@
       document.getElementById(`slot-clear-${index}`).hidden = !game;
       if (game) {
         const main = Number(game.hltb?.main);
-        const duration = Number.isFinite(main) && main > 0 ? `HLTB · principal ≈ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(main)} h` : 'Duração não informada';
-        summary.innerHTML = `<strong>${escape(game.name)}</strong><span class="muted">${escape(duration)} · ${escape(labels[game.list] || 'Catálogo')}</span><div class="muted">${escape(game.play?.device || '')}${game.play?.status === 'check' ? ' · conferir ajustes' : game.play?.status === 'waiting' ? ' · aguardando disponibilidade' : ''}</div><div class="slot-price" data-price-game="${escape(engine.gameId(game))}">${root.GamePrices.render(game)}</div>`;
+        const duration = Number.isFinite(main) && main > 0 ? `HLTB · campanha ≈ ${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(main)} h` : 'Duração não informada';
+        const route = root.NintendoMode.route(game);
+        const physical = root.NintendoMode.physical(game, route);
+        const store = root.NintendoMode.purchaseLinks(game, route).find(item => item.label === 'Loja Nintendo');
+        const storeLink = store ? `<a href="${escape(store.url)}" target="_blank" rel="noopener noreferrer">Loja Nintendo</a>` : '';
+        summary.innerHTML = `<strong>${escape(game.name)}</strong><span class="muted">${escape(duration)} · ${escape(labels[game.list] || 'Catálogo')}</span><div class="muted">${escape(route?.console || 'Nintendo')} · ${escape(physical.label)}</div><div>${storeLink}</div>`;
       } else summary.innerHTML = '<span class="muted">Slot livre. Busque e escolha um jogo acima.</span>';
 
     }
     document.getElementById('rotation-share').disabled = !slots.some(Boolean);
   }
   function save(next) {
-    slots = engine.normalizeSlots(next, GAMES);
+    slots = engine.normalizeSlots(next, catalog);
     const saved = engine.saveSlots(storage, slots);
     saveMessage.textContent = saved ? 'Seleção salva neste navegador.' : 'Não foi possível salvar neste navegador. Use o link para guardar sua seleção.';
     saveMessage.classList.toggle('warning', !saved);
@@ -84,7 +88,7 @@
     const match = root.location.hash.match(/^#rotation=(.+)$/);
     if (!match) return;
     try {
-      const imported = engine.normalizeSlots(JSON.parse(decodeURIComponent(match[1])), GAMES);
+      const imported = engine.normalizeSlots(JSON.parse(decodeURIComponent(match[1])), catalog);
       if (!imported.some(Boolean)) return;
       const banner = document.getElementById('share-import');
       banner.innerHTML = `<p><b>Seleção recebida:</b> ${imported.map((id,index) => `${index + 1}. ${escape(byId.get(id)?.name || 'Livre')}`).join(' · ')}</p><button type="button" id="import-rotation">Usar esta seleção</button><button type="button" id="dismiss-rotation">Manter a minha</button>`;
@@ -96,19 +100,8 @@
   }
   root.addEventListener('storage', event => {
     if (event.key !== engine.STORAGE_KEY) return;
-    slots = engine.readSlots(storage, GAMES); render(); notifyCatalog();
+    slots = engine.readSlots(storage, catalog); render(); notifyCatalog();
     saveMessage.textContent = 'Seleção atualizada em outra aba.';
-  });
-  document.addEventListener('priceschange', () => {
-    cards.querySelectorAll('[data-price-game]').forEach(element => {
-      const game = byId.get(element.dataset.priceGame);
-      const focused = element.contains(document.activeElement);
-      if (game) {
-        element.innerHTML = root.GamePrices.render(game);
-        if (focused) element.querySelector('a')?.focus({preventScroll:true});
-      }
-    });
-
   });
   root.addEventListener('hashchange', readShared);
   saveMessage.textContent = initialSaved ? 'Seleção restaurada deste navegador.' : 'Escolha seu primeiro jogo para começar.';

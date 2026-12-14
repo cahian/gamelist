@@ -3,216 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onde Jogar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Jogos da sua lista pessoal com versão Nintendo, console recomendado, status físico e links de compra.">
+<meta name="theme-color" content="#0d0f14">
+<title>Gamelist · Consoles Nintendo</title>
 <style>
-:root{--bg:#0d0f14;--panel:#151821;--panel2:#1c2030;--line:#262b3b;--txt:#e9ecf3;--mut:#8b93a7;
---c1:#e60012;--c2:#1a9fff;--c3:#b04cff;--c4:#f5a524;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Inter,system-ui,sans-serif}
-a{color:#7cc4ff}
-header{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px}
-.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em}
-h1 small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-input,select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
-input{width:200px}
-.tabs{display:none;gap:6px;margin-top:10px}
-.tabs button{flex:1;min-width:0;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:600 12px Inter;cursor:pointer}
-.tabs button.on{border-color:currentColor}
-main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 16px 40px}
-.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0;display:flex;flex-direction:column}
-.colh{padding:12px 14px 10px;border-bottom:1px solid var(--line);border-top:4px solid var(--cc);border-radius:14px 14px 0 0}
-.colh .p{font:800 11px Inter;letter-spacing:.08em;color:var(--cc);text-transform:uppercase}
-.colh h2{margin:2px 0 2px;font-size:16px;font-weight:800}
-.colh .d{color:var(--mut);font-size:12px}
-.colh .n{float:right;font:800 20px Inter;color:var(--cc)}
-.cc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.cc select,.cc button{font:600 11px Inter;padding:5px 6px;border-radius:6px;min-width:0;width:100%}
-.cc .row{display:flex;gap:6px;min-width:0}.cc .row select{flex:1}.cc .row button{width:30px;flex:none;padding:5px 0}
-.cc button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);cursor:pointer}
-.cc .rst{grid-column:1/-1;background:none;border:0;color:var(--mut);text-align:left;padding:0;font-weight:500;display:none;cursor:pointer;text-decoration:underline}
-.cc .rst.on{display:block}
-.cc select.ov{border-color:var(--cc)}
-.gbtn{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}
-.chk{display:flex;align-items:center;gap:5px;color:var(--mut);font-size:13px;white-space:nowrap}
-.chk input{width:auto;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:12px}
-.card{cursor:pointer;position:relative;border:0;padding:0;background:none;color:inherit;text-align:left;font:inherit}
-.box{aspect-ratio:.71;border-radius:6px;overflow:hidden;background:var(--panel2);position:relative;box-shadow:0 2px 0 rgba(255,255,255,.04) inset,0 6px 14px rgba(0,0,0,.45);transition:transform .15s}
-.box::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:var(--cc);opacity:.95;z-index:2}
-.box img{width:100%;height:100%;object-fit:cover;display:block}
-.box .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 8px 8px;text-align:center;font:700 12px Inter;color:var(--mut)}
-.card:hover .box,.card:focus-visible .box{transform:translateY(-3px)}
-.card:focus-visible{outline:2px solid var(--cc);outline-offset:3px;border-radius:6px}
-.t{font-size:11.5px;font-weight:600;margin-top:5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.m{font-size:10.5px;color:var(--mut);margin-top:1px}
-.badge{position:absolute;z-index:3;top:13px;right:4px;font:800 9.5px Inter;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.75);color:#fff;font-variant-numeric:tabular-nums}
-.badge.s2{right:auto;left:4px}
-.sc-g{background:var(--ok);color:#04271a}.sc-y{background:#f2cf3a;color:#2a2000}.sc-o{background:#fb923c;color:#2b1100}.sc-r{background:var(--bad);color:#2d0707}.sc-n{background:rgba(52,57,74,.92);color:var(--mut)}
-.t-g{color:var(--ok)}.t-y{color:#f2cf3a}.t-o{color:#fb923c}.t-r{color:var(--bad)}.t-n{color:var(--mut)}
-.recs{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
-.rec{font:700 9.5px Inter;padding:1px 5px;border-radius:4px;background:#2a2f40;color:#cfd5e6;white-space:nowrap}
-.rec.r1{background:var(--c4);color:#1a1100}
-.empty{color:var(--mut);padding:20px;text-align:center}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--txt);padding:0;max-width:640px;width:calc(100% - 32px)}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-.dl{display:flex;gap:16px;padding:18px}
-.dl .box{width:150px;flex:none;align-self:flex-start}
-.dl h3{margin:0 0 4px;font-size:20px;line-height:1.2}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{font:600 11.5px Inter;padding:3px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-top:6px}
-.kv b{color:var(--mut);font-weight:600}
-.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}
-.sct{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color:inherit;text-decoration:none;display:block;min-width:0}
-a.sct:hover{border-color:var(--cc)}
-.sct .v{font:800 20px Inter;line-height:1.15;font-variant-numeric:tabular-nums}.sct .v small{font:600 11px Inter;color:var(--mut)}
-.sct .l{font:600 10.5px Inter;color:var(--mut);line-height:1.25}
-.why{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:0 18px 12px;font-size:13px}
-.links{padding:0 18px 18px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
-.x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
-@media (max-width:1100px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){
- .tabs{display:flex}main{grid-template-columns:1fr;padding:12px 16px}
- .col{display:none}.col.on{display:flex}
- input{width:100%}.ctrl{margin-left:0;width:100%}.ctrl select{flex:1 1 150px;min-width:0}
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .ctrl .gbtn{flex:none}.ctrl #min{flex:1 1 90px}.chk{flex:none;font-size:12px}
- .scores{grid-template-columns:repeat(2,minmax(0,1fr))}
- .dl{flex-direction:column}.dl .box{width:130px}
-}
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#151821;--panel2:#1c2030;--line:#2b3040;--txt:#e9ecf3;--mut:#9ba3b3;--red:#e60012;--green:#34d399;--warn:#fbbf24;--link:#8dd6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:rgba(13,15,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 18px}main{max-width:1500px;margin:auto;padding:16px 18px 48px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px;font-size:13px}.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}h1{font-size:21px;margin:0;font-weight:800}h1 small,.sub,.count{color:var(--mut);font-weight:400}.sub{margin:5px 0 0;font-size:12px;max-width:1000px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select,button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}input{flex:1 1 240px;min-width:180px}button{cursor:pointer}.count{font-size:12px;margin-left:auto;align-self:center}
+.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0 2px}.tabs button{white-space:nowrap;font-size:12px}.tabs button.on{border-color:var(--red);color:#ff9ca4}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.cover{width:100%;height:115px;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 30%,#49313a,var(--panel2) 70%);color:#f2a4ac;font-size:38px;font-weight:800;letter-spacing:.08em}.body{padding:11px}.title{font-size:15px;line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}.meta{font-size:11px;color:var(--mut);margin:0 0 8px}.chips{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.chip{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-size:10px;line-height:1.3}.chip.current{color:#8de7bd;border-color:#275b45}.chip.warn{color:#ffdc70;border-color:#614e1c}.where{font-size:12px;margin:8px 0 5px}.where strong{display:block;font-size:14px}.physical{font-size:12px;color:#d1d6e0}.physical small{display:block;color:var(--mut);margin-top:2px}.scores{display:flex;gap:10px;color:var(--mut);font-size:11px;margin:8px 0}.scores b{color:var(--txt)}details{font-size:11px;color:var(--mut);margin-top:8px}details summary{cursor:pointer;color:#d2d8e2}.links{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.links a{border:1px solid #3a4552;border-radius:6px;padding:5px 7px;font-size:10px}.empty{padding:30px;text-align:center;color:var(--mut);grid-column:1/-1}
+@media(max-width:640px){header{padding:12px}main{padding:12px}.top{align-items:flex-start}h1{font-size:19px}.filters>*{flex:1 1 140px;min-width:0}.filters input{flex-basis:100%}.count{flex-basis:100%;margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cover{height:90px;font-size:30px}.body{padding:9px}.title{font-size:13px}.links a{font-size:10px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.cover{height:110px}}
 </style>
 </head>
 <body>
-<header>
- <div class="top">
-  <h1>Onde jogar <small id="tot"></small></h1><a href="./" style="font-size:13px;color:var(--mut)">← Playlist</a>
-  <div class="ctrl">
-   <input id="q" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo">
-   <select id="lst" aria-label="Lista"><option value="">Todas as listas</option></select>
-   <select id="ord" aria-label="Ordenar"></select>
-   <button id="dir" class="gbtn" type="button" aria-label="Inverter ordem" title="Inverter ordem"></button>
-   <select id="min" aria-label="Média mínima"><option value="0">Média: todas</option><option value="70">Média ≥ 70</option><option value="75">Média ≥ 75</option><option value="80">Média ≥ 80</option><option value="85">Média ≥ 85</option><option value="90">Média ≥ 90</option></select>
-   <label class="chk"><input id="only" type="checkbox"> só com nota</label>
-  </div>
- </div>
- <div class="tabs" id="tabs"></div>
+<header><div class="nav"><a href="./">← Minha Gamelist</a><a href="https://cahian.github.io/backlog/">Top Backloggd · Nintendo</a></div>
+  <div class="top"><h1>Meus jogos Nintendo <small id="tot"></small></h1><span class="count" id="count" aria-live="polite"></span></div>
+  <p class="sub">O console recomendado é o Nintendo mais atual identificado para cada jogo. Edições de Switch 1 são indicadas para Switch 2 por retrocompatibilidade, sujeitas à lista oficial de compatibilidade.</p>
+  <div class="filters"><input id="q" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo"><select id="lst" aria-label="Minha lista"><option value="">Todas as listas</option></select><select id="console" aria-label="Console recomendado"><option value="">Todos os consoles Nintendo</option></select><select id="physical" aria-label="Mídia física"><option value="">Qualquer status de mídia</option><option value="complete">Cartucho/disco completo</option><option value="download">Exige download</option><option value="uncertain">Formato a confirmar</option><option value="unconfirmed">Mídia não confirmada</option></select><select id="ord" aria-label="Ordenar"><option value="name">Título A–Z</option><option value="year">Ano · recente</option><option value="critic">Metacritic</option><option value="user">Usuários</option><option value="main">Duração</option></select><button id="dir" type="button" aria-label="Inverter ordem">↓</button></div>
+  <div class="tabs" id="tabs" aria-label="Categoria de console"></div>
 </header>
-<main id="main"></main>
-<dialog id="dlg"></dialog>
-<script src="consoles-data.js"></script>
+<main><div class="grid" id="grid"></div></main>
+<script src="data.js?v=527b41c7cff3"></script>
+<script src="https://cahian.github.io/backlog/nintendo-catalog.js?v=16"></script>
+<script src="nintendo.js?v=2"></script>
 <script>
-const COLS=[
- {id:1,p:"Prioridade 1",h:"Switch 2",s:"Switch 2",d:"Versão nativa ou retrocompatível rodando bem",c:"var(--c1)"},
- {id:2,p:"Prioridade 2",h:"Steam Deck",s:"Deck",d:"30 fps ou mais, estável; ProtonDB Silver para cima",c:"var(--c2)"},
- {id:3,p:"Prioridade 3",h:"ROG Xbox Ally X",s:"Ally X",d:"30 fps estável que o Deck não segura, ou bloqueado por anti-cheat no Linux",c:"var(--c3)"},
- {id:4,p:"Prioridade 4",h:"Console",s:"Console",d:"Não roda bem em portátil: 1º e 2º console recomendado",c:"var(--c4)"}];
-const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const lists=[...new Set(GAMES.map(g=>g.list).filter(Boolean))].sort();
-lists.forEach(l=>$("#lst").insertAdjacentHTML("beforeend",`<option>${esc(l)}</option>`));
-let tab=1;try{tab=+localStorage.getItem("ow-tab")||1}catch(e){}
-const KEYS={avg:{l:"Média (padrão)",d:"desc",v:g=>g.avg},mcc:{l:"Metacritic crítica",d:"desc",v:g=>g.mcc},mcu:{l:"Metacritic usuário",d:"desc",v:g=>g.mcu},oc:{l:"OpenCritic",d:"desc",v:g=>g.oc},name:{l:"Nome",d:"asc"},main:{l:"Duração (main)",d:"asc",v:g=>g.main},year:{l:"Ano",d:"desc",v:g=>g.year}};
-const MINS=[70,75,80,85,90];
-let P={ord:"avg",dir:"desc",min:0,only:false,lst:"",cols:{}};
-try{const x=JSON.parse(localStorage.getItem("ow-prefs")||"{}");if(x&&typeof x=="object")P={...P,...x}}catch(e){}
-if(!KEYS[P.ord])P.ord="avg";if(P.dir!="asc"&&P.dir!="desc")P.dir=KEYS[P.ord].d;if(!P.cols||typeof P.cols!="object")P.cols={};
-const save=()=>{try{localStorage.setItem("ow-prefs",JSON.stringify(P))}catch(e){}};
-const sc=v=>v==null?"n":v>=85?"g":v>=75?"y":v>=60?"o":"r";
-const fm=(v,d)=>v==null?"—":(d==null&&Number.isInteger(v)?String(v):v.toFixed(d==null?1:d)).replace(".",",");
-const kopt=(first)=>(first?`<option value="">${first}</option>`:"")+Object.entries(KEYS).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join("");
-$("#ord").innerHTML=kopt();
-function eff(c){const o=P.cols[c.id]||{};const ord=o.ord||P.ord;
- return {ord,dir:o.dir||(o.ord?KEYS[o.ord].d:P.dir),min:o.min!=null&&o.min!==""?+o.min:P.min,only:o.only==null||o.only===""?P.only:o.only=="1"}}
-function cmp(ord,dir){const k=KEYS[ord],sg=dir=="asc"?1:-1;
- return (a,b)=>{const A=a[0],B=b[0];const va=ord=="name"?A.name:k.v(A),vb=ord=="name"?B.name:k.v(B);
-  const byName=A.name.localeCompare(B.name,"pt-BR");
-  if(ord=="name")return sg*byName;
-  if(va==null&&vb==null)return byName;if(va==null)return 1;if(vb==null)return -1;
-  return va==vb?byName:sg*(va-vb)}}
-function colCtl(c){return `<div class="cc" data-c="${c.id}"><div class="row"><select data-k="ord" aria-label="Ordenar ${esc(c.h)}">${kopt("Ordem global")}</select><button type="button" data-k="dir" aria-label="Inverter ordem ${esc(c.h)}" title="Inverter ordem"></button></div>
- <select data-k="min" aria-label="Média mínima ${esc(c.h)}"><option value="">Mín.: global</option><option value="0">Média: todas</option>${MINS.map(m=>`<option value="${m}">Média ≥ ${m}</option>`).join("")}</select>
- <select data-k="only" aria-label="Só com nota ${esc(c.h)}"><option value="">Nota: global</option><option value="1">Só com nota</option><option value="0">Com e sem nota</option></select>
- <button type="button" class="rst" data-k="rst">Redefinir esta coluna</button></div>`}
-function build(){
- $("#main").innerHTML=COLS.map(c=>`<section class="col" data-id="${c.id}" style="--cc:${c.c}"><div class="colh"><span class="n"></span><div class="p">${c.p}</div><h2>${c.h}</h2><div class="d">${c.d}</div>${colCtl(c)}</div><div class="grid"></div></section>`).join("");
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}};
+const visible=GAMES.filter(game=>NintendoMode.visible(game));
+const listLabels={B:'Backlog',W:'Wishlist',P:'Jogando',Z:'Pausado',Q:'Desisti'};
+const lists=[...new Set(visible.map(game=>game.list).filter(Boolean))].sort((a,b)=>(listLabels[a]||a).localeCompare(listLabels[b]||b,'pt-BR'));
+const consoles=[...new Set(visible.map(game=>NintendoMode.route(game)?.console).filter(Boolean))].sort((a,b)=>NintendoMode.order.indexOf(a)-NintendoMode.order.indexOf(b));
+const categories=[{id:'all',label:'Todos'},{id:'native',label:'Switch 2 nativo'},{id:'retro',label:'Switch 2 · retrocompatível'},{id:'older',label:'Outros consoles Nintendo'}];
+let state={q:'',list:'',console:'',physical:'',sort:'name',asc:true,category:'all'};
+const categoryOf=game=>{const r=NintendoMode.route(game);return r?.editionPlatform==='Nintendo Switch 2'?'native':r?.retrocompatible?'retro':'older'};
+const fmtHours=value=>value==null?'–':`${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(value)} h`;
+function card(game){
+ const route=NintendoMode.route(game), physical=NintendoMode.physical(game,route), links=NintendoMode.purchaseLinks(game,route);
+ const sourcePlatforms=NintendoMode.platforms(game);
+ const pClass=physical.status==='complete'?'current':['download','uncertain'].includes(physical.status)?'warn':'';
+ const buy=links.map(item=>safe(item.url)?`<a href="${esc(safe(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.label)}</a>`:'').join('');
+ const caution=route?.retrocompatible?`<p>Esta edição de Switch 1 é recomendada no Switch 2 por retrocompatibilidade. Confirme o título na <a href="https://www.nintendo.com/pt-br/gaming-systems/switch-2/transfer-guide/compatible-games/" target="_blank" rel="noopener noreferrer">lista oficial</a> antes da compra.</p>`:'';
+ return `<article class="card"><div class="cover" aria-hidden="true">${esc(game.name.split(/\s+/).slice(0,2).map(part=>part[0]).join('').toUpperCase())}</div><div class="body"><h2 class="title">${esc(game.name)}</h2><p class="meta">${esc(listLabels[game.list]||'Catálogo')}${game.year?` · ${esc(game.year)}`:''}</p>
+   <div class="chips"><span class="chip ${categoryOf(game)==='native'?'current':''}">${categoryOf(game)==='native'?'Switch 2 nativo':categoryOf(game)==='retro'?'Switch 2 retrocompatível':'Nintendo clássico'}</span></div>
+   <p class="where"><strong>${esc(route?.console||'Nintendo')}</strong>${route&&route.console!==route.editionPlatform?`Edição de ${esc(route.editionPlatform)}`:''}</p>
+   <div class="physical"><span class="chip ${pClass}">${esc(physical.label)}</span>${physical.platforms?.length?`<small>${esc(physical.platforms.join(', '))}</small>`:''}</div>
+   <div class="scores"><span>Metacritic <b>${esc(game.critic??'–')}</b></span><span>Usuários <b>${esc(game.user??'–')}</b></span><span>Campanha <b>${esc(fmtHours(game.hltb?.main))}</b></span></div>
+   <details><summary>Plataformas e observações</summary><p>${esc(sourcePlatforms.join(', ')||'Sem detalhe de plataforma')}</p>${caution}</details><div class="links">${buy}</div></div></article>`;
 }
-function card(g,i){
- const s2=g.col==1?(g.native?"S2":"S1→S2"):"";
- const tip=g.avg==null?"Sem nota":`Média ${fm(g.avg)} (${g.nsc} de 3 fontes) · MC ${fm(g.mcc)} · usuários ${fm(g.mcu)} · OC ${fm(g.oc)}`;
- const recs=g.col==4&&g.rec?`<div class="recs">${g.rec.slice(0,2).map((r,k)=>`<span class="rec ${k?"":"r1"}">${k+1}º ${esc(r.replace(" / Steam Machine",""))}</span>`).join("")}</div>`:"";
- const sub=g.col==1?esc(g.list||""):g.col==2?esc(g.dfps||g.list||""):g.col==3?"Ally X: "+esc(g.ally||"30+"):esc(g.list||"");
- return `<button class="card" data-i="${i}" aria-label="${esc(g.name)}"><div class="box">${s2?`<span class="badge s2">${s2}</span>`:""}<span class="badge sc-${sc(g.avg)}" title="${esc(tip)}">${g.avg==null?"—":fm(g.avg)}</span>${g.cover?`<img loading="lazy" src="${esc(g.cover)}" alt="" onerror="this.remove()">`:""}<div class="ph">${g.cover?"":esc(g.name)}</div></div><div class="t">${esc(g.name)}</div><div class="m">${sub}</div>${recs}</button>`;
-}
-const arrow=d=>d=="asc"?"↑":"↓";
 function render(){
- const q=$("#q").value.trim().toLowerCase(),l=$("#lst").value;
- P.lst=l;
- const f=GAMES.map((g,i)=>[g,i]).filter(([g])=>(!q||g.name.toLowerCase().includes(q))&&(!l||g.list==l));
- $("#ord").value=P.ord;$("#dir").textContent=arrow(P.dir)+(P.dir=="asc"?" Cresc.":" Decr.");$("#min").value=String(P.min);$("#only").checked=!!P.only;
- let total=0;const counts={};
- COLS.forEach(c=>{const e=eff(c),o=P.cols[c.id]||{};
-  const gs=f.filter(([g])=>g.col==c.id&&(!e.only||g.avg!=null)&&(!e.min||(g.avg!=null&&g.avg>=e.min))).sort(cmp(e.ord,e.dir));
-  total+=gs.length;counts[c.id]=gs.length;
-  const sec=document.querySelector(`.col[data-id="${c.id}"]`);
-  sec.classList.toggle("on",tab==c.id);
-  sec.querySelector(".n").textContent=gs.length;
-  sec.querySelector(".grid").innerHTML=gs.map(([g,i])=>card(g,i)).join("")||'<div class="empty">Nenhum jogo</div>';
-  const cc=sec.querySelector(".cc");
-  [["ord",o.ord||""],["min",o.min==null?"":String(o.min)],["only",o.only==null?"":String(o.only)]].forEach(([k,v])=>{const el=cc.querySelector(`[data-k="${k}"]`);el.value=v;el.classList.toggle("ov",v!=="")});
-  const db=cc.querySelector('[data-k="dir"]');db.textContent=arrow(e.dir);db.title=e.dir=="asc"?"Crescente (clique para inverter)":"Decrescente (clique para inverter)";
-  cc.querySelector(".rst").classList.toggle("on",!!(o.ord||o.dir||(o.min!=null&&o.min!=="")||o.only!=null&&o.only!==""));
- });
- $("#tot").textContent=total+" jogos";
- $("#tabs").innerHTML=COLS.map(c=>`<button class="${tab==c.id?"on":""}" style="color:${c.c}" data-t="${c.id}">${c.s}<br>${counts[c.id]}</button>`).join("");
- save();
+ let rows=visible.filter(game=>(!state.q||game.name.toLocaleLowerCase('pt-BR').includes(state.q))&&(!state.list||game.list===state.list)&&(!state.console||NintendoMode.route(game)?.console===state.console)&&(!state.physical||NintendoMode.physical(game).status===state.physical)&&(state.category==='all'||categoryOf(game)===state.category));
+ const get=game=>state.sort==='name'?game.name:state.sort==='year'?game.year:state.sort==='critic'?game.critic:state.sort==='user'?game.user:game.hltb?.main;
+ rows.sort((a,b)=>{const x=get(a),y=get(b);let d=x==null?1:y==null?-1:typeof x==='string'?x.localeCompare(y,'pt-BR',{numeric:true}):Number(x)-Number(y);return (state.asc?d:-d)||a.name.localeCompare(b.name,'pt-BR')});
+ $('grid').innerHTML=rows.map(card).join('')||'<p class="empty">Nenhum jogo encontrado com esses filtros.</p>';
+ $('count').textContent=`${rows.length} jogos · ${visible.length} com console Nintendo identificado; ${GAMES.length-visible.length} ocultos`;
+ $('tot').textContent=`(${visible.length} visíveis de ${GAMES.length})`;
+ document.querySelectorAll('#tabs button').forEach(button=>button.classList.toggle('on',button.dataset.category===state.category));
 }
-const hrs=h=>h?(h<1?Math.round(h*60)+" min":h.toFixed(h<10?1:0).replace(".",",")+" h"):"—";
-function scTile(label,txt,unit,val,sub,url){
- const inner=`<div class="v t-${sc(val)}">${txt==null?"—":esc(txt)}${txt==null||!unit?"":`<small>${unit}</small>`}</div><div class="l">${esc(label)}${sub?"<br>"+esc(sub):""}</div>`;
- return url?`<a class="sct" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="sct">${inner}</div>`}
-function open(i){
- const g=GAMES[i],c=COLS[g.col-1];
- const where=g.col==1?(g.native?"Switch 2 — versão nativa":"Switch 2 — retrocompatível (versão de Switch 1)"):c.h;
- const kv=[["Lista",g.list],["Ano",g.year],["Campanha",hrs(g.main)],["+ extras",hrs(g.extras)],["100%",hrs(g.complete)],
-  g.ally?["Ally X",g.ally]:null,g.dfps?["Steam Deck",(g.dg?"nota "+g.dg+" · ":"")+g.dfps]:null,g.dset?["Ajustes",g.dset]:null,g.proton?["ProtonDB",g.proton]:null,
-  g.price?["Steam BR","R$ "+(g.price.f/100).toFixed(2).replace(".",",")+(g.price.d?` (-${g.price.d}%)`:"")]:null,
-  g.plats&&g.plats.length?["Plataformas",g.plats.join(", ")]:null].filter(x=>x&&x[1]!=null&&x[1]!=="");
- const why=[g.note,g.why,g.dnote].filter(Boolean);
- $("#dlg").innerHTML=`<button class="x" aria-label="Fechar" onclick="dlg.close()">×</button>
- <div class="dl" style="--cc:${c.c}"><div class="box">${g.cover?`<img src="${esc(g.cover)}" alt="">`:`<div class="ph">${esc(g.name)}</div>`}</div>
- <div><div style="color:${c.c};font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase">${c.p}</div><h3>${esc(g.name)}</h3>
- <div class="chips"><span class="chip">${esc(where)}</span>${g.rec?g.rec.map((r,k)=>`<span class="chip" style="${k?"":"background:var(--c4);color:#1a1100;border-color:var(--c4)"}">${k+1}º ${esc(r)}</span>`).join(""):""}</div>
- <div class="scores">${scTile("Média",g.avg==null?null:fm(g.avg),"",g.avg,g.avg==null?"":`${g.nsc} de 3 fontes`)}${scTile("Metacritic crítica",g.mcc==null?null:g.mcc,"/100",g.mcc,"",g.mc)}${scTile("Metacritic usuários",g.mcu==null?null:fm(g.mcu,1),"/10",g.mcu==null?null:g.mcu*10,"",g.mc?g.mc.replace(/\/?$/,"/")+"user-reviews/":null)}${scTile("OpenCritic",g.oc==null?null:g.oc,"/100",g.oc,"",g.ocUrl)}</div>
- <div class="kv">${kv.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("")}</div></div></div>
- ${why.length?`<div class="why">${why.map(esc).join("<br><br>")}</div>`:""}
- <div class="links">${g.bl?`<a href="https://backloggd.com/games/${esc(g.bl)}/" target="_blank" rel="noopener">Backloggd</a>`:""}${g.appid?`<a href="https://store.steampowered.com/app/${g.appid}/" target="_blank" rel="noopener">Steam</a><a href="https://www.protondb.com/app/${g.appid}" target="_blank" rel="noopener">ProtonDB</a>`:""}${g.hltb?`<a href="${esc(g.hltb)}" target="_blank" rel="noopener">HowLongToBeat</a>`:""}${g.mc?`<a href="${esc(g.mc)}" target="_blank" rel="noopener">Metacritic</a>`:""}${g.ocUrl?`<a href="${esc(g.ocUrl)}" target="_blank" rel="noopener">OpenCritic</a>`:""}</div>`;
- $("#dlg").showModal();
-}
-$("#main").addEventListener("click",e=>{
- const k=e.target.closest("[data-k]");
- if(k){const id=+k.closest(".cc").dataset.c,c=COLS[id-1],o=P.cols[id]=P.cols[id]||{};
-  if(k.dataset.k=="dir"){o.dir=eff(c).dir=="asc"?"desc":"asc";render()}
-  else if(k.dataset.k=="rst"){delete P.cols[id];render()}
-  return}
- const b=e.target.closest(".card");if(b)open(+b.dataset.i)});
-$("#main").addEventListener("change",e=>{
- const k=e.target.closest("select[data-k]");if(!k)return;
- const id=+k.closest(".cc").dataset.c,o=P.cols[id]=P.cols[id]||{};
- if(k.dataset.k=="ord"){o.ord=k.value||undefined;o.dir=undefined}
- else if(k.dataset.k=="min")o.min=k.value===""?undefined:+k.value;
- else if(k.dataset.k=="only")o.only=k.value===""?undefined:k.value;
- render()});
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=+b.dataset.t;try{localStorage.setItem("ow-tab",tab)}catch(e){}render()});
-$("#dlg").addEventListener("click",e=>{if(e.target.id=="dlg")$("#dlg").close()});
-$("#q").addEventListener("input",render);$("#lst").addEventListener("input",render);
-$("#ord").addEventListener("input",()=>{P.ord=$("#ord").value;P.dir=KEYS[P.ord].d;render()});
-$("#dir").addEventListener("click",()=>{P.dir=P.dir=="asc"?"desc":"asc";render()});
-$("#min").addEventListener("input",()=>{P.min=+$("#min").value;render()});
-$("#only").addEventListener("change",()=>{P.only=$("#only").checked;render()});
-if(P.lst&&lists.includes(P.lst))$("#lst").value=P.lst;
-build();render();
+for(const value of lists){const option=document.createElement('option');option.value=value;option.textContent=listLabels[value]||value;$('lst').append(option)}
+for(const value of consoles){const option=document.createElement('option');option.value=option.textContent=value;$('console').append(option)}
+$('tabs').innerHTML=categories.map(item=>`<button type="button" data-category="${item.id}">${esc(item.label)} · ${item.id==='all'?visible.length:visible.filter(game=>categoryOf(game)===item.id).length}</button>`).join('');
+$('tabs').addEventListener('click',event=>{const button=event.target.closest('button[data-category]');if(button){state.category=button.dataset.category;render()}});
+$('q').addEventListener('input',event=>{state.q=event.target.value.toLocaleLowerCase('pt-BR').trim();render()});
+for(const [id,key] of [['lst','list'],['console','console'],['physical','physical']])$(id).addEventListener('change',event=>{state[key]=event.target.value;render()});
+$('ord').addEventListener('change',event=>{state.sort=event.target.value;state.asc=event.target.value==='name';render()});
+$('dir').addEventListener('click',()=>{state.asc=!state.asc;render()});
+render();
 </script>
 </body>
 </html>

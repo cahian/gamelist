@@ -3,86 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playlist · PC, Steam Deck & Nintendo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234ade80'/%3E%3Cpath d='M11 8v16l13-8Z' fill='%230f1115'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="rotation.css?v=4">
+<meta name="description" content="Seu backlog e sua wishlist Nintendo, com recomendação de console, formato físico e links de compra.">
+<meta name="theme-color" content="#0f1115">
+<title>Gamelist · Nintendo</title>
+<link rel="stylesheet" href="rotation.css?v=5">
 <style>
-  :root {color-scheme:dark; --bg:#0f1115; --fg:#e6e6e6; --muted:#a1a6af; --row:#161a21; --row2:#1b2028; --green:#4ade80; --yellow:#facc15; --red:#f87171; --link:#7dd3fc}
-  * {box-sizing:border-box} body {margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif; padding:20px}
-  h1 {font-size:22px; margin:0 0 6px} .sub {color:var(--muted); margin:0 0 14px; max-width:1150px; font-size:13px}
-  a {color:var(--link); text-decoration:none} a:hover {text-decoration:underline} button,input,select {font:inherit}
-  button,input,select {background:var(--row); color:var(--fg); border:1px solid #353b45; border-radius:6px; padding:7px 10px}
-  button {cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid var(--link); outline-offset:3px}
-  .bar {display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px} .tab.on {background:var(--green); color:#06130a; border-color:var(--green); font-weight:600}
-  .cnt {color:var(--muted); margin-left:auto} .summary {color:var(--muted); font-size:12px; margin:0 0 12px}
-  .table-wrap {overflow-x:auto; border:1px solid #2a2f38; border-radius:8px} table {width:100%; border-collapse:collapse}
-  th,td {text-align:left; padding:9px 10px; vertical-align:top} th {white-space:nowrap; color:var(--muted); background:var(--bg); border-bottom:1px solid #2a2f38}
-  th button {border:0; background:transparent; color:inherit; padding:0; font-size:12px; font-weight:600} th.on {color:var(--fg)}
-  th[aria-sort="descending"] button::after {content:' ▼'} th[aria-sort="ascending"] button::after {content:' ▲'}
-  tbody tr:nth-child(odd) {background:var(--row)} tbody tr:nth-child(even) {background:var(--row2)} tbody tr {cursor:pointer}
-  .name {min-width:260px; width:45%; overflow-wrap:anywhere} .title-row {display:flex; align-items:center; gap:8px} .title-row>a {font-weight:500}
-  .expand {padding:0; min-width:24px; height:24px; margin-left:auto; flex-shrink:0; font-size:17px; line-height:1}
-  .why {display:block; color:var(--muted); font-size:12px; margin-top:4px; max-width:650px}
-  .score {display:inline-block; min-width:34px; text-align:center; padding:2px 6px; border-radius:4px; font-weight:700; color:#000}
-  .green {background:var(--green)} .yellow {background:var(--yellow)} .red {background:var(--red)} .score.muted {background:#2a2f38; color:var(--muted)}
-  .pill {display:inline-block; padding:3px 7px; border-radius:4px; font-size:11px; white-space:nowrap; background:#272d37; color:#c2c6ce}
-  .platinum,.deck-3 {color:#6ee7b7; background:#13352c} .gold,.deck-2 {color:#fde68a; background:#3b3318} .silver {color:#cbd5e1} .bronze {color:#fdba74} .borked,.deck-1 {color:#fda4af; background:#3f2029}
-  .route {min-width:150px; font-size:12px} .route>span {display:block; margin-top:3px} .status {font-size:11px; color:var(--muted)} .status.ready {color:#6ee7b7} .status.check {color:#fde68a} .status.fallback {color:#fdba74}
-  .time {white-space:nowrap; font-variant-numeric:tabular-nums} .muted {color:var(--muted)} .old,.warning {color:var(--yellow)} .old {margin-left:3px}
-  .details {margin-top:10px; padding:10px 12px; background:var(--bg); border-radius:6px; font-size:12px; cursor:auto} .details p {margin:0 0 8px} .details p:last-child {margin:0}
-  .sources {margin:8px 0; padding-left:18px} .sources li {margin:4px 0} .empty {padding:28px; text-align:center; color:var(--muted)}
-  [hidden] {display:none!important}
-  @media(max-width:650px) {body {padding:12px} h1 {font-size:19px} .sub {font-size:12px} #q {width:100%} th,td {padding:8px} .name {min-width:225px} .table-wrap {border-radius:6px} .bar select {flex:1; min-width:140px} .cnt {margin-left:0}}
+  :root {color-scheme:dark; --bg:#0f1115; --fg:#e6e6e6; --muted:#a1a6af; --row:#161a21; --row2:#1b2028; --green:#4ade80; --yellow:#facc15; --link:#7dd3fc}
+  * {box-sizing:border-box} body {margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:20px}
+  a {color:var(--link);text-decoration:none} a:hover {text-decoration:underline} button,input,select {font:inherit;background:var(--row);color:var(--fg);border:1px solid #353b45;border-radius:6px;padding:8px 10px}
+  button {cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid var(--link);outline-offset:3px}
+  header,.content {max-width:1500px;margin:0 auto} header h1 {font-size:24px;margin:0 0 5px} .sub,.summary {color:var(--muted);font-size:13px;max-width:1100px}
+  .site-links {display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;font-size:13px}.site-links a {min-height:36px;display:inline-flex;align-items:center}
+  .bar {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.bar input[type=search] {flex:1 1 240px}.bar select {min-width:155px}.tab.on {background:var(--green);color:#06130a;border-color:var(--green);font-weight:700}
+  .cnt {color:var(--muted);margin-left:auto}.catalog-title {font-size:18px;margin:22px 0 4px}.summary {margin:4px 0 12px}
+  .table-wrap {overflow:auto;border:1px solid #2a2f38;border-radius:8px}table {width:100%;border-collapse:collapse;min-width:920px}th,td {text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #2a2f38}th {white-space:nowrap;color:var(--muted);background:var(--bg);position:sticky;top:0;z-index:1}tbody tr:nth-child(odd){background:var(--row)}tbody tr:nth-child(even){background:var(--row2)}
+  th button {border:0;background:transparent;color:inherit;padding:0;font-size:12px;font-weight:700}th.on{color:var(--fg)}th[aria-sort=descending] button::after{content:' ▼'}th[aria-sort=ascending] button::after{content:' ▲'}
+  .game {min-width:250px;width:28%;overflow-wrap:anywhere}.game-title {font-weight:650}.game-meta {display:block;color:var(--muted);font-size:12px;margin-top:3px}.score {display:inline-block;min-width:38px;text-align:center;padding:2px 6px;border-radius:4px;font-weight:750;background:#2a2f38;color:var(--muted)}.score.good {background:#163b2b;color:#8cebb2}.score.mid{background:#39331a;color:#fde68a}
+  .pill {display:inline-block;padding:3px 7px;border-radius:5px;background:#252c36;color:#d4dae3;font-size:11px;line-height:1.45}.pill.current{background:#193829;color:#8cebb2}.pill.warn{background:#3a3118;color:#facc15}.where,.physical,.buy {min-width:155px}.where strong,.where span,.physical span {display:block}.where span,.physical span {font-size:12px;color:var(--muted);margin-top:3px}.links {display:flex;gap:5px;flex-wrap:wrap;min-width:190px}.links a {font-size:11px;padding:4px 6px;border:1px solid #3a4552;border-radius:5px;white-space:nowrap}.detail {margin-top:7px;font-size:12px;color:var(--muted)}.detail summary {cursor:pointer;color:#c9d2dc}.detail p{margin:6px 0}.empty {padding:28px;text-align:center;color:var(--muted)}
+  .status-line {font-size:12px;color:var(--muted)} .hidden-note {margin:8px 0 18px;padding:10px 12px;background:#171c22;border-left:3px solid #64748b;color:var(--muted);font-size:12px}
+  @media(max-width:700px){body{padding:12px}header h1{font-size:21px}.site-links{gap:4px 12px}.bar select{flex:1 1 140px;min-width:0}.cnt{margin-left:0;width:100%}.rotation{margin:18px 0 25px}}
 </style>
 </head>
 <body>
-<h1>Playlist · PC, Steam Deck & Nintendo</h1>
-<p class="sub">Prioridade à versão PC, escolhendo PC ou Steam Deck conforme compatibilidade e referências de desempenho. Sem versão PC, Nintendo nativo; nos demais casos, emulação no PC/Deck ou aguardando uma rota viável. Clique em <b>+</b> para ver como jogar e as fontes.</p>
-<p class="summary">Atualização automática diária · última execução: <span id="gen"></span><span id="freshness"></span></p>
-<section id="rotation" class="rotation" aria-labelledby="rotation-title">
-  <div class="rotation-heading"><div><p class="eyebrow">Seu próximo capítulo</p><h2 id="rotation-title">Sua rotação de jogos</h2><p>Escolha manualmente os três jogos da sua rotação.</p></div></div>
-  <div id="share-import" class="share-import" hidden></div>
-  <div id="rotation-cards" class="rotation-grid"></div>
-  <div class="rotation-footer"><div><p id="rotation-save" class="rotation-save" role="status" aria-live="polite"></p><p>Salvo automaticamente neste navegador. Use um link para levar sua seleção a outro dispositivo.</p></div><button id="rotation-share" type="button">Copiar link da seleção</button></div>
-  <div id="share-result" class="share-result" hidden><label for="share-link" id="share-label">Link da seleção</label><input id="share-link" readonly></div>
-</section>
-<h2 class="catalog-title">Seu catálogo</h2>
-<p class="summary">Preços da Steam Brasil: coleta automática a cada hora. Esta página verifica novas coletas a cada 5 minutos e ao voltar para ela. A oferta pode mudar na loja.</p>
-<p class="summary" id="price-update" role="status" aria-live="polite">Verificando a última coleta de preços…</p>
-<div class="bar" aria-label="Listas">
-  <button class="tab on" data-list="*">Tudo</button><button class="tab" data-list="B">Backlog</button>
-  <button class="tab" data-list="R">Minha rotação</button><button class="tab" data-list="W">Wishlist</button><button class="tab" data-list="P">Jogando</button>
-  <button class="tab" data-list="Z">Pausados</button><button class="tab" data-list="Q">Desisti</button>
-  <span class="cnt" id="cnt" aria-live="polite"></span>
-</div>
-<div class="bar" aria-label="Filtros">
-  <input id="q" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo" size="24">
-  <select id="device" aria-label="Onde jogar"><option value="">PC, Steam Deck e Nintendo</option></select>
-  <select id="method" aria-label="Como jogar"><option value="">Todas as rotas</option><option value="console">Console Nintendo</option><option value="native">Nativo Linux</option><option value="proton">Proton / Lutris</option><option value="emulation">Emulação</option><option value="windows">Windows</option><option value="vr">SteamVR</option><option value="waiting">Aguardando disponibilidade</option></select>
-  <select id="status" aria-label="Disponibilidade"><option value="">Todos os estados</option><option value="ready">Disponível</option><option value="check">Conferir ajustes</option><option value="fallback">Requer Windows</option><option value="waiting">Aguardando</option></select>
-  <select id="price-filter" aria-label="Preço Steam"><option value="">Todos os preços</option><option value="sale">Em promoção</option><option value="free">Gratuitos</option><option value="paid">Pagos</option></select>
-  <select id="time-mode" aria-label="Tipo de duração"><option value="main">Tempo: campanha</option><option value="extras">Tempo: campanha + extras</option><option value="complete">Tempo: 100%</option></select>
-</div>
-<p id="total" class="summary" aria-live="polite"></p>
-<div class="mobile-sort"><label for="sort-key">Ordenar por</label><select id="sort-key"><option value="name">Jogo</option><option value="critic" selected>Metacritic</option><option value="user">Usuários</option><option value="time">Duração</option><option value="price">Preço Steam</option><option value="proton">ProtonDB</option><option value="deck">Steam Deck</option><option value="device">Onde jogar</option></select><button type="button" id="sort-direction">Maior primeiro ↓</button></div>
-<div class="table-wrap"><table>
-  <thead><tr>
-    <th data-k="name" scope="col"><button>Jogo</button></th>
-    <th data-k="critic" scope="col" aria-sort="descending"><button>Metacritic</button></th>
-    <th data-k="user" scope="col"><button>Usuários</button></th>
-    <th data-k="time" scope="col"><button id="time-label">Campanha</button></th>
-    <th data-k="price" scope="col"><button>Steam · R$</button></th>
-    <th data-k="proton" scope="col"><button>ProtonDB · Linux</button></th>
-    <th data-k="deck" scope="col"><button>Steam Deck · Valve</button></th>
-    <th data-k="device" scope="col"><button>Onde / como jogar</button></th>
-  </tr></thead><tbody id="tb"></tbody>
-</table></div>
+<header>
+  <nav class="site-links" aria-label="Seus sites de jogos"><a href="https://cahian.github.io/backlog/">Top Backloggd · Nintendo</a><a href="consoles.html">Catálogo por console</a></nav>
+  <h1>Gamelist · Nintendo</h1>
+  <p class="sub">Seu catálogo pessoal reúne Backlog, Wishlist, jogos em andamento e outras listas do IGN. A tela prioriza a versão Nintendo mais atual identificada e informa se a edição física é completa, exige download ou ainda não foi confirmada. Os jogos sem lançamento Nintendo identificado ficam ocultos, mas continuam nos dados.</p>
+  <p class="summary">Snapshot da lista pessoal · <span id="gen"></span> · <span id="freshness"></span></p>
+</header>
+<main class="content">
+  <section id="rotation" class="rotation" aria-labelledby="rotation-title">
+    <div class="rotation-heading"><div><p class="eyebrow">Seu próximo capítulo</p><h2 id="rotation-title">Sua rotação de jogos</h2><p>Escolha três jogos Nintendo para avançar ou alternar.</p></div></div>
+    <div id="share-import" class="share-import" hidden></div>
+    <div id="rotation-cards" class="rotation-grid"></div>
+    <div class="rotation-footer"><div><p id="rotation-save" class="rotation-save" role="status" aria-live="polite"></p><p>Salvo neste navegador. Use um link para levar a seleção a outro dispositivo.</p></div><button id="rotation-share" type="button">Copiar link da seleção</button></div>
+    <div id="share-result" class="share-result" hidden><label for="share-link" id="share-label">Link da seleção</label><input id="share-link" readonly></div>
+  </section>
+  <h2 class="catalog-title">Meu catálogo Nintendo</h2>
+  <p id="coverage" class="summary"></p>
+  <p class="hidden-note">Jogos sem plataforma Nintendo identificada não aparecem nesta tela. Para reexibi-los, altere <code>MOSTRAR_FORA_DA_NINTENDO</code> em <code>nintendo.js</code>; os registros originais continuam em <code>data.js</code>.</p>
+  <div class="bar" aria-label="Listas pessoais">
+    <button class="tab on" data-list="*">Tudo</button><button class="tab" data-list="B">Backlog</button><button class="tab" data-list="R">Minha rotação</button><button class="tab" data-list="W">Wishlist</button><button class="tab" data-list="P">Jogando</button><button class="tab" data-list="Z">Pausados</button><button class="tab" data-list="Q">Desisti</button><span class="cnt" id="cnt" aria-live="polite"></span>
+  </div>
+  <div class="bar" aria-label="Filtros do catálogo">
+    <input id="q" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo" size="24">
+    <select id="device" aria-label="Console recomendado"><option value="">Todos os consoles Nintendo</option></select>
+    <select id="format" aria-label="Status da mídia física"><option value="">Qualquer status de mídia</option><option value="complete">Cartucho/disco completo</option><option value="download">Físico; exige download</option><option value="uncertain">Formato a confirmar</option><option value="unconfirmed">Mídia física não confirmada</option></select>
+    <select id="time-mode" aria-label="Tipo de duração"><option value="main">Tempo: campanha</option><option value="extras">Tempo: campanha + extras</option><option value="complete">Tempo: 100%</option></select>
+  </div>
+  <p id="total" class="summary" aria-live="polite"></p>
+  <div class="bar mobile-sort"><label for="sort-key">Ordenar:</label><select id="sort-key"><option value="critic">Metacritic</option><option value="user">Usuários</option><option value="time">Duração</option><option value="name">Jogo</option><option value="device">Console</option></select><button type="button" id="sort-direction">Maior primeiro ↓</button></div>
+  <div class="table-wrap"><table><thead><tr>
+    <th data-k="name" scope="col"><button>Jogo</button></th><th data-k="list" scope="col"><button>Minha lista</button></th><th data-k="critic" scope="col" aria-sort="descending"><button>Crítica</button></th><th data-k="user" scope="col"><button>Usuários</button></th><th data-k="time" scope="col"><button id="time-label">Campanha</button></th><th data-k="device" scope="col"><button>Console recomendado</button></th><th scope="col">Mídia física</th><th scope="col">Comprar / consultar</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+</main>
 <noscript>Ative o JavaScript para consultar e filtrar sua lista.</noscript>
 <script src="data.js?v=527b41c7cff3"></script>
-<script src="prices.js?v=2"></script>
 <script src="rotation.js?v=3"></script>
-<script src="app.js?v=6"></script>
-<script src="rotation-ui.js?v=4"></script>
-<script src="price-refresh.js?v=1"></script>
+<script src="https://cahian.github.io/backlog/nintendo-catalog.js?v=16"></script>
+<script src="nintendo.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="rotation-ui.js?v=6"></script>
 </body>
 </html>
