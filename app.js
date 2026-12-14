@@ -60,7 +60,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {escapeHtm
 
   function render() {
     const selected = allNintendo.filter(game =>
-      (state.list === '*' || (state.list === 'R' ? (root.currentRotation || []).includes(RotationEngine.gameId(game)) : game.list === state.list)) &&
+      (state.list === '*' || game.list === state.list) &&
       (!state.q || game.name.toLocaleLowerCase('pt-BR').includes(state.q)) &&
       (!state.device || routeValue(game) === state.device) &&
       (!state.format || NintendoMode.physical(game).status === state.format)
@@ -77,7 +77,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {escapeHtm
       const pills = links.map(item => link(item.url,item.label)).filter(Boolean).join('');
       const physicalClass = physical.status === 'complete' ? 'current' : ['download','uncertain'].includes(physical.status) ? 'warn' : '';
       const retro = route?.retrocompatible ? '<span class="pill warn">Switch 1 por retrocompatibilidade</span>' : '';
-      return `<tr data-game="${esc(RotationEngine.gameId(game))}">
+      return `<tr>
         <td class="game">${title}${detail(game,route,physical)}</td>
         <td>${esc(listValue(game))}</td><td>${score(game.critic,100)}</td><td>${score(game.user,10)}</td>
         <td>${game.hltb?.url ? link(game.hltb.url,duration) : duration}</td>
@@ -118,6 +118,5 @@ if (typeof module !== 'undefined' && module.exports) module.exports = {escapeHtm
   $('sort-key').addEventListener('change',event => { state.key=event.target.value; state.asc=['name','time','device'].includes(state.key); render(); });
   $('sort-direction').addEventListener('click',() => { state.asc=!state.asc; render(); });
   $('q').addEventListener('input',event => { state.q=event.target.value.toLocaleLowerCase('pt-BR').trim(); render(); });
-  document.addEventListener('rotationchange',render);
   render();
 })(typeof window === 'undefined' ? globalThis : window);

@@ -12,11 +12,11 @@ O status simplificado separa **cartucho/disco completo**, **mídia física que e
 
 Os links de compra abrem a categoria apropriada da loja Nintendo e buscas por título na Amazon e no Mercado Livre. São buscas, sem garantia de preço ou estoque. Quando um jogo tem correspondência no Top Backloggd, a página também oferece um link para a ficha compartilhada.
 
-Jogos sem lançamento Nintendo identificado ficam ocultos na interface, mas os 407 registros originais continuam em `data.js`. Para reexibi-los, altere `MOSTRAR_FORA_DA_NINTENDO` para `true` em [nintendo.js](nintendo.js). Essa mudança também os disponibiliza novamente nos filtros e na rotação.
+Jogos sem lançamento Nintendo identificado ficam ocultos na interface, mas os 407 registros originais continuam em `data.js`. Para reexibi-los, altere `MOSTRAR_FORA_DA_NINTENDO` para `true` em [nintendo.js](nintendo.js). Essa mudança também os disponibiliza novamente nos filtros.
 
-## Listas e rotação
+## Listas e informações
 
-Use as abas Backlog, Wishlist, Jogando, Pausados e Desisti para filtrar a lista original; “Minha rotação” mostra os três títulos escolhidos. A seleção é manual, salva no `localStorage` deste navegador e pode ser transferida por link. A rotação também filtra jogos sem plataforma Nintendo enquanto o recorte Nintendo estiver ativo.
+Use as abas Backlog, Wishlist, Jogando, Pausados e Desisti para filtrar a lista original.
 
 Metacritic mantém as notas de crítica e usuários do snapshot; HowLongToBeat informa campanha, campanha com extras e 100%. A tabela mostra crítica, usuários, duração, console recomendado, status físico e links de compra. A página de consoles oferece os mesmos dados em cartões agrupados entre Switch 2 nativo, Switch 2 retrocompatível e outros consoles Nintendo.
 
@@ -27,7 +27,6 @@ Metacritic mantém as notas de crítica e usuários do snapshot; HowLongToBeat i
 - `nintendo.js`: identificação de consoles, prioridade de versão, status físico e links de compra. A constante no início do arquivo controla a exibição dos jogos sem console Nintendo.
 - `nintendo-catalog.js` no repositório Backlog: catálogo compartilhado com plataformas e status físico, gerado por `scripts/exportar_nintendo.py`. A Gamelist carrega a versão publicada desse arquivo.
 - `index.html`, `app.js` e `consoles.html`: interfaces estáticas, sem build.
-- `rotation.js`, `rotation-ui.js` e `rotation.css`: seleção manual e compartilhamento da rotação.
 - `catalog.json` e `scripts/refresh.py`: lista de entrada do snapshot e atualização dos metadados.
 
 Os dados de mídia têm cobertura parcial e usam correspondência por título quando ainda não há vínculo direto. A interface deixa esses casos como “Mídia física não confirmada”, sem presumir formato digital.
