@@ -1,3 +1,17 @@
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function safeUrl(value) {
+  try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
+}
+function compare(a,b,ascending=false) {
+  if (a == null || a === '') return b == null || b === '' ? 0 : 1;
+  if (b == null || b === '') return -1;
+  const result = typeof a === 'string' ? a.localeCompare(b,'pt-BR',{numeric:true}) : Number(a)-Number(b);
+  return ascending ? result : -result;
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = {escapeHtml, safeUrl, compare};
+
 (function (root) {
   'use strict';
   if (!root.document || !root.NintendoMode) return;
@@ -106,4 +120,4 @@
   $('q').addEventListener('input',event => { state.q=event.target.value.toLocaleLowerCase('pt-BR').trim(); render(); });
   document.addEventListener('rotationchange',render);
   render();
-})(window);
+})(typeof window === 'undefined' ? globalThis : window);
