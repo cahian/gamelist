@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:50:25+00:00",
+  "generatedAt": "2026-12-16T09:29:58+00:00",
   "games": 407,
   "refreshed": 407,
   "coverage": {
@@ -13,45 +13,45 @@
   },
   "errors": [
     {
-      "name": "Metroid Prime: Remastered",
-      "provider": "metacritic",
-      "error": "'data'",
-      "status": "stale"
-    },
-    {
-      "name": "Mirror's Edge",
-      "provider": "metacritic",
-      "error": "'data'",
-      "status": "stale"
-    },
-    {
-      "name": "Need for Speed [2015]",
-      "provider": "metacritic",
-      "error": "'data'",
-      "status": "stale"
-    },
-    {
-      "name": "Nine Sols",
-      "provider": "metacritic",
-      "error": "'data'",
-      "status": "stale"
-    },
-    {
       "name": "BioShock",
       "provider": "metacritic",
       "error": "Metacritic: título retornado não corresponde ao catálogo",
       "status": "stale"
     },
     {
-      "name": "Mario Kart World",
-      "provider": "metacritic",
-      "error": "'data'",
+      "name": "Metal Gear Solid",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
       "status": "stale"
     },
     {
-      "name": "The Last Guardian",
-      "provider": "metacritic",
-      "error": "'data'",
+      "name": "Metal Gear Solid 2: Sons of Liberty",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": "stale"
+    },
+    {
+      "name": "Metal Gear Solid 3: Snake Eater",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": "stale"
+    },
+    {
+      "name": "Metal Gear Solid 4: Guns of the Patriots",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": "stale"
+    },
+    {
+      "name": "Metal Gear Solid Delta: Snake Eater",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": "stale"
+    },
+    {
+      "name": "Metal Gear Solid V: Ground Zeroes",
+      "provider": "steamPrice",
+      "error": "HTTP Error 429: Too Many Requests",
       "status": "stale"
     }
   ]
